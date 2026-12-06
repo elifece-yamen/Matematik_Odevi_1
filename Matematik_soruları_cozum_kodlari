@@ -1,0 +1,235 @@
+#include <stdio.h>
+
+/* Yardimci fonksiyon: tamsayi us alma (x^n) */
+double usAl(double taban, int us) {
+    double carpim = 1.0;
+    int i;
+    int mutlakUs = (us < 0) ? -us : us;
+
+    for (i = 0; i < mutlakUs; i++) {
+        carpim *= taban;
+    }
+
+    if (us < 0) {
+        return 1.0 / carpim;
+    }
+    return carpim;
+}
+
+/* Yardimci fonksiyon: Newton yontemi ile karekok (sadece ic kullanim icin) */
+double karekok(double sayi) {
+    double x = sayi / 2.0;
+    int i;
+
+    if (sayi <= 0.0) {
+        return 0.0;
+    }
+
+    for (i = 0; i < 30; i++) {
+        x = 0.5 * (x + sayi / x);
+    }
+    return x;
+}
+
+/* Yardimci fonksiyon: 5. soru icin f(x) = 2x^3 - 3x^2 - 12x + 5 */
+double f5Fonksiyonu(double x) {
+    return 2.0 * usAl(x, 3) - 3.0 * usAl(x, 2) - 12.0 * x + 5.0;
+}
+
+/* 1. Soru: f(x) = kupkok(x^2) - 1 / karekok(x) */
+void soru1(void) {
+    printf("\n --- soru 1 --- \n");
+    printf("f(x) = x^(2/3) - x^(-1/2) fonksiyonunun turevi nedir?\n");
+    printf("Baslangic fonksiyonu : f(x) = x^(2/3) - 1 / sqrt(x)\n");
+    printf("Adim 1 (Uslu yazim)  : f(x) = x^(2/3) - x^(-1/2)\n");
+    printf("Adim 2 (Kuvvet kurali): d/dx[x^(2/3)] = (2/3)*x^(-1/3)\n");
+    printf("                       d/dx[x^(-1/2)] = (-1/2)*x^(-3/2)\n");
+    printf("Turevlenmis fonksiyon : f'(x) = (2/3)*x^(-1/3) + (1/2)*x^(-3/2)\n");
+    printf("                       f'(x) = 2 / (3 * x^(1/3)) + 1 / (2 * x^(3/2))\n");
+}
+
+/* 2. Soru: x(t) = t^2 + 1, y(t) = t^3 - t icin t = 2 noktasinda dy/dx */
+void soru2(void) {
+    double t = 2.0;
+    double dy_dt = 3.0 * t * t - 1.0;
+    double dx_dt = 2.0 * t;
+    double dy_dx = dy_dt / dx_dt;
+
+    printf("\n ---- SORU 2 --- \n");
+    printf("x(t) = t^2 + 1 ve y(t) = t^3- t parametik denklemleriyle verilen egrinin t=2 noktasindaki turevi (dy/dx) kactir?\n");
+    printf("Baslangic denklemleri: x(t) = t^2 + 1,  y(t) = t^3 - t\n");
+    printf("Adim 1 (y'nin t'ye gore turevi): dy/dt = 3t^2 - 1\n");
+    printf("Adim 2 (x'in t'ye gore turevi): dx/dt = 2t\n");
+    printf("Turevlenmis oran     : dy/dx = (3t^2 - 1) / (2t)\n");
+    printf("Adim 3 (t = 2 yerine koyma)  :\n");
+    printf("  dy/dt = 3*(2)^2 - 1 = %.2f\n", dy_dt);
+    printf("  dx/dt = 2*(2)       = %.2f\n", dx_dt);
+    printf("  dy/dx = %.2f / %.2f = %.4f (11/4)\n", dy_dt, dx_dt, dy_dx);
+}
+
+/* 3. Soru: f(x) = x^(cos(x)) */
+void soru3(void) {
+    printf("\n --- SORU 3 --- \n");
+    printf("f(x) = x^(cos(x) fonksiyonunun turevi f'(x) nedir?\n");
+    printf("Baslangic fonksiyonu : f(x) = x^(cos(x))\n");
+    printf("Adim 1 (Her iki tarafin ln'i): ln(f(x)) = cos(x) * ln(x)\n");
+    printf("Adim 2 (Ortuk turev ve carpim kurali):\n");
+    printf("  f'(x) / f(x) = (-sin(x)) * ln(x) + cos(x) * (1/x)\n");
+    printf("Adim 3 (f(x) ile carpma):\n");
+    printf("Turevlenmis fonksiyon : f'(x) = x^(cos(x)) * (-sin(x)*ln(x) + cos(x)/x)\n");
+}
+
+/* 4. Soru: f(x) = x^3 - 2x^2 + x - 5 egrisinin y = 5x + 10'a paralel tegetleri */
+void soru4(void) {
+    double a = 3.0, b = -4.0, c = -4.0;
+    double diskriminant = b * b - 4.0 * a * c;
+    double kokD = karekok(diskriminant);
+    double x1 = (-b - kokD) / (2.0 * a);
+    double x2 = (-b + kokD) / (2.0 * a);
+    double carpim = x1 * x2;
+
+    printf("\n --- SORU 4 --- \n");
+    printf("f(x) = x^3 - 2x^2 + x - 5 egrisinin y=5x+10 dogrusuna paralel tegetlerinin degme noktalarının apsisleri carpimi kactir?\n");
+    printf("Baslangic fonksiyonu : f(x) = x^3 - 2x^2 + x - 5\n");
+    printf("Adim 1 (Turev alma)  : f'(x) = 3x^2 - 4x + 1\n");
+    printf("Turevlenmis fonksiyon : f'(x) = 3x^2 - 4x + 1\n");
+    printf("Adim 2 (Paralellik kosulu): y = 5x + 10 dogrusunun egimi m = 5 oldugundan\n");
+    printf("  3x^2 - 4x + 1 = 5  =>  3x^2 - 4x - 4 = 0\n");
+    printf("Adim 3 (Ikinci dereceden denklem kokleri):\n");
+    printf("  x1 = %.4f (-2/3),  x2 = %.4f (2)\n", x1, x2);
+    printf("Adim 4 (Apsisler carpimi): (%.4f) * (%.4f) = %.4f (-4/3)\n", x1, x2, carpim);
+}
+
+/* 5. Soru: f(x) = 2x^3 - 3x^2 - 12x + 5 fonksiyonunun [-2, 3] araliginda mutlak maksimumu */
+void soru5(void) {
+    double noktalar[4] = {-2.0, -1.0, 2.0, 3.0};
+    double maksDeger = f5Fonksiyonu(noktalar[0]);
+    double maksX = noktalar[0];
+    int i;
+
+    printf("\n --- SORU 5 --- \n");
+    printf("f(x) = 2x^3 - 3x^2 - 12x + 5 fonksiyonunun [-2, 3] araliginda alabilecegi en buyuk deger (mutlak maksimum) kactir?\n");
+    printf("Baslangic fonksiyonu : f(x) = 2x^3 - 3x^2 - 12x + 5\n");
+    printf("Adim 1 (Birinci turev): f'(x) = 6x^2 - 6x - 12\n");
+    printf("Turevlenmis fonksiyon : f'(x) = 6x^2 - 6x - 12\n");
+    printf("Adim 2 (Kritik noktalar): 6x^2 - 6x - 12 = 0  =>  6(x - 2)(x + 1) = 0\n");
+    printf("  Kritik noktalar: x = -1 ve x = 2 (ikisi de [-2, 3] icinde)\n");
+    printf("Adim 3 (Aday noktalarda fonksiyon degerleri):\n");
+
+    for (i = 0; i < 4; i++) {
+        double yDegeri = f5Fonksiyonu(noktalar[i]);
+        printf("  f(%.0f) = %.2f\n", noktalar[i], yDegeri);
+        if (yDegeri > maksDeger) {
+            maksDeger = yDegeri;
+            maksX = noktalar[i];
+        }
+    }
+
+    printf("Sonuc (Mutlak Maksimum): [-2, 3] araliginda en buyuk deger = %.2f (x = %.0f)\n", maksDeger, maksX);
+}
+
+/* 6. Soru: f(x) = (x^2 + 1) / (x - 2) */
+void soru6(void) {
+    printf("\n --- SORU 6 --- \n");
+    printf("f(x) = (x^2 + 1) / (x -2) fonksiyonunun turevi nedir?\n");
+    printf("Baslangic fonksiyonu : f(x) = (x^2 + 1) / (x - 2)\n");
+    printf("Adim 1 (Bolum kurali): u = x^2 + 1 => u' = 2x,   v = x - 2 => v' = 1\n");
+    printf("  f'(x) = (u'*v - u*v') / v^2 = [2x*(x - 2) - (x^2 + 1)*1] / (x - 2)^2\n");
+    printf("Adim 2 (Payi sadelestirme): (2x^2 - 4x - x^2 - 1) / (x - 2)^2 = (x^2 - 4x - 1) / (x - 2)^2\n");
+    printf("Turevlenmis fonksiyon : f'(x) = (x^2 - 4x - 1) / (x - 2)^2\n");
+}
+
+/* 7. Soru: x(t) = t^2, y(t) = t^3 - 3t icin t = 2 noktasinda tegetin egimi */
+void soru7(void) {
+    double t = 2.0;
+    double dy_dt = 3.0 * t * t - 3.0;
+    double dx_dt = 2.0 * t;
+    double egim = dy_dt / dx_dt;
+
+    printf("\n --- SORU 7 --- \n");
+    printf("x(t) = t^2 ve y(t) = t^3 - 3t parametik denklemleriyle verilen egrinin t=2 noktasindaki tegetinin egimi (dy/dx) kactir?\n");
+    printf("Baslangic denklemleri: x(t) = t^2,  y(t) = t^3 - 3t\n");
+    printf("Adim 1 (y'nin t'ye gore turevi): dy/dt = 3t^2 - 3\n");
+    printf("Adim 2 (x'in t'ye gore turevi): dx/dt = 2t\n");
+    printf("Turevlenmis oran     : dy/dx = (3t^2 - 3) / (2t)\n");
+    printf("Adim 3 (t = 2 yerine koyma)  :\n");
+    printf("  dy/dt = 3*(2)^2 - 3 = %.2f\n", dy_dt);
+    printf("  dx/dt = 2*(2)       = %.2f\n", dx_dt);
+    printf("  Teget egimi (m)     = %.2f / %.2f = %.4f (9/4)\n", dy_dt, dx_dt, egim);
+}
+
+/* 8. Soru: f(x) = x^(sin(x)) */
+void soru8(void) {
+    printf("\n --- SORU 8 --- \n");
+    printf("f(x) = x^(sin(x)) fonksiyonunun turevi nedir?\n");
+    printf("Baslangic fonksiyonu : f(x) = x^(sin(x))\n");
+    printf("Adim 1 (Her iki tarafin ln'i): ln(f(x)) = sin(x) * ln(x)\n");
+    printf("Adim 2 (Ortuk turev ve carpim kurali):\n");
+    printf("  f'(x) / f(x) = cos(x) * ln(x) + sin(x) * (1/x)\n");
+    printf("Adim 3 (f(x) ile carpma):\n");
+    printf("Turevlenmis fonksiyon : f'(x) = x^(sin(x)) * (cos(x)*ln(x) + sin(x)/x)\n");
+}
+
+/* 9. Soru: y = 6x^5 - 8x^4 + 2x^3 - 3x + 5 fonksiyonunun 4. mertebeden turevi */
+void soru9(void) {
+    printf("\n --- SORU 9 --- \n");
+    printf("y = 6x^5 - 8x^4 + 2x^3 - 3x + 5 fonksiyonunun 4. dereceden turevi nedir?\n");
+    printf("Baslangic fonksiyonu : y = 6x^5 - 8x^4 + 2x^3 - 3x + 5\n");
+    printf("Adim 1 (1. turev)     : y'    = 30x^4 - 32x^3 + 6x^2 - 3\n");
+    printf("Adim 2 (2. turev)     : y''   = 120x^3 - 96x^2 + 12x\n");
+    printf("Adim 3 (3. turev)     : y'''  = 360x^2 - 192x + 12\n");
+    printf("Adim 4 (4. turev)     : y^(4) = 720x - 192\n");
+    printf("Turevlenmis fonksiyon : y^(4)(x) = 720x - 192\n");
+}
+
+/* 10. Soru: f(x) = e^x / (x + 1) fonksiyonunun x = 0 noktasindaki turevi */
+void soru10(void) {
+    double x = 0.0;
+    double pay = x * 1.0; /* x = 0 icin x * e^0 = 0 * 1 = 0 */
+    double payda = usAl(x + 1.0, 2);
+    double sonuc = pay / payda;
+
+    printf("\n --- SORU 10 --- \n");
+    printf("f(x) = (e^x) / (x + 1) fonksiyonunun x=0 noktasindaki turevi nedir?\n");
+    printf("Baslangic fonksiyonu : f(x) = (e^x / (x + 1)\n");
+    printf("Adim 1 (Bolum kurali): f'(x) = [e^x * (x + 1) - e^x * 1] / (x + 1)^2\n");
+    printf("Adim 2 (Sadelestirme): f'(x) = [e^x * x + e^x - e^x] / (x + 1)^2 = (x * e^x) / (x + 1)^2\n");
+    printf("Turevlenmis fonksiyon : f'(x) = (x * e^x) / (x + 1)^2\n");
+    printf("Adim 3 (x = 0 yerine koyma): f'(0) = (0 * e^0) / (0 + 1)^2 = %.2f / %.2f = %.2f\n", pay, payda, sonuc);
+}
+
+int main(void) {
+    int secim;
+
+    do {
+        printf("\n========================================\n");
+        printf("   MATEMATIK-1 ODEV COZUM PROGRAMI\n");
+        printf("========================================\n");
+        printf("1-10 arasi soru secin (Tumunu gormek icin 11, Cikis icin 0): ");
+        scanf("%d", &secim);
+
+        switch (secim) {
+            case 1:  soru1(); break;
+            case 2:  soru2(); break;
+            case 3:  soru3(); break;
+            case 4:  soru4(); break;
+            case 5:  soru5(); break;
+            case 6:  soru6(); break;
+            case 7:  soru7(); break;
+            case 8:  soru8(); break;
+            case 9:  soru9(); break;
+            case 10: soru10(); break;
+            case 11:
+                soru1(); soru2(); soru3(); soru4(); soru5();
+                soru6(); soru7(); soru8(); soru9(); soru10();
+                break;
+            case 0:
+                printf("Programdan cikiliyor...\n");
+                break;
+            default:
+                printf("Gecersiz secim! Lutfen 0 ile 11 arasinda bir sayi girin.\n");
+        }
+    } while (secim != 0);
+
+    return 0;
+}
